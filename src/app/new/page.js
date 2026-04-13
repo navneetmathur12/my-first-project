@@ -1,0 +1,98 @@
+"use client";   // 👈 must be first line in Next.js client component
+
+import React, { useState } from "react";
+import { AppstoreOutlined, MailOutlined, SettingOutlined } from "@ant-design/icons";
+import { Menu, Switch } from "antd";
+
+const items = [
+    {
+        key: "sub1",
+        label: "Navigation One",
+        icon: <MailOutlined />,
+        children: [
+            { key: "1", label: "Option 1" },
+            { key: "2", label: "Option 2" },
+            { key: "3", label: "Option 3" },
+            { key: "4", label: "Option 4" },
+        ],
+    },
+    {
+        key: "sub2",
+        label: "Navigation Two",
+        icon: <AppstoreOutlined />,
+        children: [{ key: "5", label: "Option 5" }],
+    },
+    {
+        key: "sub3",
+        label: "Navigation Three",
+        icon: <SettingOutlined />,
+        children: [{ key: "6", label: "Option 6" }],
+    },
+    {
+        key: "sub4",
+        label: "Navigation Four",
+        icon: <SettingOutlined />,
+        children: [
+            { key: "9", label: "Option 9" },
+            { key: "10", label: "Option 10" },
+            { key: "11", label: "Option 11" },
+            { key: "12", label: "Option 12" },
+        ],
+    },
+];
+
+const Page = () => {
+    const [mode, setMode] = useState("vertical");
+    const [theme, setTheme] = useState("light");
+    const [current, setCurrent] = useState("1");
+
+    const changeMode = (value) => {
+        setMode(value ? "vertical" : "horizontal");
+    };
+
+    const changeTheme = (value) => {
+        setTheme(value ? "dark" : "light");
+    };
+
+    const onClick = (e) => {
+        console.log("click ", e);
+        setCurrent(e.key);
+    };
+
+    return (
+        <div>
+            {/* Switches for mode + theme */}
+            <Switch onChange={changeMode} /> Change Mode
+            <Switch onChange={changeTheme} /> Change Theme
+            <br />
+            <br />
+
+            {/* Menu with dynamic mode + theme */}
+            <Menu mode={mode} theme={theme} items={items} />
+
+            <br />
+            <br />
+
+            {/* Inline menu with selected keys */}
+            <Switch
+                checked={theme === "dark"}
+                onChange={changeTheme}
+                checkedChildren="Dark"
+                unCheckedChildren="Light"
+            />
+            <br />
+            <br />
+            <Menu
+                theme={theme}
+                onClick={onClick}
+                style={{ width: 256 }}
+                defaultOpenKeys={["sub1"]}
+                selectedKeys={[current]}
+                mode="inline"
+                items={items}
+            />
+        </div>
+    );
+};
+
+export default Page;

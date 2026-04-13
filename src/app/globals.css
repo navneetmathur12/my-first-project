@@ -1,0 +1,12 @@
+/* globals.css */
+:root {
+    --sidebar-background-color: #3a4664;
+    --topbar-background-color: #65657d;
+    --primary-color: #4f46e5;
+    --secondary-color: #06b6d4;
+    --bg-color: #f9fafb;
+    --text-color: #111827;
+
+    /* --sidebar-width: 250px;
+    --header-height: 60px; */
+}
